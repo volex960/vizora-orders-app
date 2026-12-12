@@ -1,0 +1,24 @@
+name: release apk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode the APK
+        run: base64 -d app.apk.b64 > vizora-orders-1.0.apk && ls -l vizora-orders-1.0.apk
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: VIZORA — طلبات 1.0
+          body: تطبيق أندرويد لمتجر VIZORA. يفتح المتجر في WebView، وفيه زرار «اطلب» بيفتح بوت تليجرام.
+          files: vizora-orders-1.0.apk
